@@ -190,11 +190,38 @@ async function main() {
       last: a.length ? JSON.stringify(a[a.length - 1]).slice(0, 160) : null,
       svg: v.pages[0].svg.childNodes.length,
       tool: v.tool,
+      selectedId: v.selectedId,
     };
   });
   report("画方框产生批注", shape.types.includes("rect"), JSON.stringify(shape));
+  report("画完方框后工具仍是方框（不跳回选中）", shape.tool === "rect", "tool=" + shape.tool);
+  report("刚画的方框保持选中（属性栏还能继续调）", !!shape.selectedId, "selectedId=" + shape.selectedId);
+
+  // ---------- 3a. tool stays armed: a second box without touching the rail ----------
+  await page.mouse.move(cx - 100, sy + 110);
+  await page.mouse.down();
+  await page.mouse.move(cx + 60, sy + 190, { steps: 6 });
+  await page.mouse.up();
+  await new Promise((r) => setTimeout(r, 150));
+  const secondBox = await page.evaluate(() => {
+    const v = window.view;
+    const rects = v.store.annotsOf(v.file.path, 1).filter((x) => x.type === "rect");
+    // Drop the extra box again so the assertions below see the original page.
+    if (rects.length > 1) v.store.remove(v.file.path, rects[rects.length - 1].id);
+    v.selectedId = null;
+    v.paintPage(v.pages[0]);
+    v.updateOptions();
+    return { rects: rects.length, tool: v.tool };
+  });
+  report(
+    "不碰工具栏也能连续画第二个方框",
+    secondBox.rects === 2 && secondBox.tool === "rect",
+    JSON.stringify(secondBox)
+  );
 
   // ---------- 3b. thin horizontal drag (no box) ----------
+  // The box tool stays armed now, so go back to select before testing a text drag.
+  await page.evaluate(() => document.querySelector('.pdfann-tool[data-tool="select"]').click());
   await page.evaluate(() => document.querySelector(".pdfann-popup")?.remove());
   const thin = await page.evaluate(() => {
     const v = window.view, pe = v.pages[0];

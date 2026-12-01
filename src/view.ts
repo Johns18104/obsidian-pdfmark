@@ -2237,7 +2237,10 @@ export class PDFView extends ItemView {
         updated: Date.now(),
       };
       this.store.add(this.file.path, a);
-      this.setTool("select");
+      // Keep the tool armed: several boxes in a row is the common case, and
+      // the old jump back to "select" cost one rail click per shape. It was
+      // only there because 1.0.0 could not grab an annotation while a drawing
+      // tool was active; toolMatches() removed that limit in 1.0.1.
       this.selectedId = a.id;
       this.paintPage(pe);
       this.updateOptions();

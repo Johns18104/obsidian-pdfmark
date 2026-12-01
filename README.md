@@ -21,7 +21,7 @@ PDFmark 是一个 Obsidian 插件：直接在库里读 PDF，随手划线、写�
 | --- | --- |
 | **Text marks** | Select any part of a line and apply highlight, underline or strikethrough in 8 colours. Partial lines and multi-line selections are supported. 选中词组即可高亮 / 下划线 / 删除线，支持只选半行与跨行。 |
 | **Freehand ink** | Pen and highlighter with adjustable width and colour, pressure-free, works with a stylus, a mouse or a finger. 画笔与荧光笔，粗细、颜色可调，触控笔 / 鼠标 / 手指都能写。 |
-| **Shapes** | Line, rectangle, ellipse and arrow; drag to draw, drag again to move, resize from the handles. 直线 / 方框 / 椭圆 / 箭头，画完可拖动、可拉伸。 |
+| **Shapes** | Line, rectangle, ellipse and arrow; the tool stays armed so several can be drawn in a row, drag the outline to move, drag a corner to resize. 直线 / 方框 / 椭圆 / 箭头，画完工具不跳走、可以连着画；拖边框移动，拖角点拉伸。 |
 | **Text boxes** | Click anywhere and type — Chinese, English, any script your device can display. 在页面上任意位置添加文字批注，中英文都行。 |
 | **Sticky notes** | Point notes with an editable body, listed in the sidebar. 便签批注，内容会显示在页面上而不是变成一个小图标。 |
 | **Eraser** | Erase a whole stroke or a single annotation, one click. 点一下整条擦掉，不用来回涂。 |
@@ -53,7 +53,7 @@ PDFmark does **not** take over `.pdf` by default. Open a PDF with it through the
 1. Open a PDF. The left rail holds the tools, the bottom bar holds the options for the active tool.
 2. **Select** — drag across text. A floating menu appears: highlight / underline / strike / note, a six-colour quick row (the bottom bar holds all eight), copy, quote. Selecting part of a line works: drag from the first character you want to the last.
 3. **Pen / highlighter** — draw. Width and colour come from the bottom bar.
-4. **Shapes** — drag to create; drag inside to move; drag a corner to resize. Stroke width goes up to 13 pt, which is as heavy as a marker page mark ever needs.
+4. **Shapes** — drag to create, and the tool stays armed for the next one; drag the outline to move, drag a corner to resize. Stroke width goes up to 13 pt, which is as heavy as a marker page mark ever needs.
 5. **Text box** — click once, type in the dialog, confirm. The bottom slider becomes **font size** (6–30 pt) for this tool. Click an existing box to edit it, drag to move it; with a box selected the slider resizes *that* box without touching the default for new ones.
 6. **Note** — click once and type; the text is drawn on the page, not hidden behind an icon. Notes use the same font-size slider (6–30 pt).
 7. **Eraser** — click an annotation to delete it, or press `Delete` with something selected.

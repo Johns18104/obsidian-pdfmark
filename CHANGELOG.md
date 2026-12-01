@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.9 — shapes stay armed, so you can draw several boxes in a row
+
+Finishing a line, box, ellipse or arrow used to jump the tool back to
+**Select** and select the new shape. That dates from 1.0.0: `canGrab()` was
+`tool === "select"` back then, so the jump was the only way to move or restyle
+the shape you had just drawn — staying on Box meant the next press started
+another box instead of moving the old one.
+
+1.0.1 removed that limitation (“drag an existing annotation while its tool is
+still active”: `canGrab` is now `select || toolMatches(tool, a)`), but the jump
+stayed behind, and it cost one rail click per shape.
+
+The tool now stays armed. The shape you just drew stays selected, so the bottom
+bar keeps showing its colour and width and can change them, and the next one can
+be drawn straight away.
+
+One consequence is deliberate: with **Box** active a press *inside* an existing
+box starts a new box, and a press on its *outline* moves it. That rule is what
+lets you nest a box inside another one. Press `Esc` (or click **Select**) to go
+back to plain dragging.
+
+- Tests: 50 assertions, three of them new — the tool survives a shape, the new
+  shape stays selected, and a second box can be drawn without touching the rail.
+
 ## 1.1.8 — “take over .pdf” now works, plus the type warnings
 
 **The take-over setting had never worked.** It relied on
